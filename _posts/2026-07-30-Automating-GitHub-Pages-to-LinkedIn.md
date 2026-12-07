@@ -100,9 +100,9 @@ The workflow (`.github/workflows/promote-to-linkedin-scheduled.yml`) is where th
 
 ```yaml
 on:
-  # Hourly across the US peak window: 12:00–15:00 UTC = 8–11 AM ET, Tue–Thu.
+  # 13:00–14:00 UTC, Tue–Thu; the script skips before 09:00 America/New_York.
   schedule:
-    - cron: '0 12-15 * * 2-4'
+    - cron: '0 13-14 * * 2-4'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -110,7 +110,7 @@ on:
         default: false
 ```
 
-That cron is not arbitrary. The consensus across social-engagement studies for a **US professional B2B audience** is consistent: weekday mornings, mid-week, beat everything else. Tuesday/Wednesday/Thursday, 8–11 AM in the reader's local business timezone, is the sweet spot — people are at their desks, coffee in hand, scrolling the feed before the day's meetings bury them. Monday is catch-up chaos; Friday afternoon is checked-out; weekends are dead for B2B. So the schedule runs **Tue–Thu only** (`* * 2-4`), **hourly from 12:00–15:00 UTC** (`12-15`), which is 8–11 AM Eastern. The `linkedin_promote_date` you set picks the *day*; the cron picks the *hour*. You never think about peak timing again — it's baked into the runner.
+That cron is not arbitrary. The consensus across social-engagement studies for a **US professional B2B audience** is consistent: weekday mornings, mid-week, beat everything else. Tuesday/Wednesday/Thursday mornings are the sweet spot — people are at their desks, coffee in hand, scrolling the feed before the day's meetings bury them. Monday is catch-up chaos; Friday afternoon is checked-out; weekends are dead for B2B. The schedule runs **Tue–Thu only** (`* * 2-4`), at 13:00 and 14:00 UTC. Since those UTC hours map to different local times across daylight saving changes, the script skips scheduled runs before **09:00 America/New_York**. That gives the first eligible run at 9 AM ET year-round, with a second run available for retry. The `linkedin_promote_date` you set picks the *day*; the cron and local-time guard pick the hour.
 
 The workflow has three more properties that make it safe to merge into any repo today:
 
@@ -175,7 +175,7 @@ Writing and producing this post ran the usual flat **~$1.00** (research into pea
 ## What to Steal
 
 1. **Put the schedule in the data, not your calendar.** One front-matter line per post (`linkedin_promote: true`) plus an optional date is a far better interface than a reminder to "go post this."
-2. **Bake peak-timing into the cron.** Tue–Thu, 8–11 AM ET. Let the runner enforce the engagement research so you never second-guess when to hit Share.
+2. **Bake peak-timing into the cron.** Tue–Thu, starting at 9 AM ET. Let the runner enforce the engagement research so you never second-guess when to hit Share.
 3. **A ledger gives you exactly-once for free.** A scheduled job runs many times; a committed dedup file turns "ran 200 times" into "posted once."
 4. **Guard on credentials and exit 0.** That single guard step is what makes automation safe to commit to a public repo or hand to others as a template.
 5. **Keep AI out of the runtime path.** The build used AI; the *running* system is plain Node and YAML with no dependencies and no subscription. Anyone can run it. That's the point.
