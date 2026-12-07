@@ -16,7 +16,7 @@ Post-quantum cryptography (PQC) readiness is not a project to replace every cert
 
 That is a **TLS endpoint** project, not a certificate-authority switch.
 
-Microsoft's hybrid ML-KEM key exchange for Windows Schannel has concrete prerequisites: **Windows Server 2025**, an update that includes the feature, TLS 1.3 on both peers, and an explicitly enabled hybrid supported group. The groups are off by default. Your private CA can continue issuing conventional RSA or ECDSA certificates while you pilot this key-exchange protection.
+Microsoft's hybrid ML-KEM key exchange for Windows Schannel has concrete prerequisites: **Windows Server 2025**, an update that includes the feature, TLS 1.3 on both peers, and an explicitly enabled hybrid supported group. Microsoft says the [hybrid groups are disabled by default](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later), and its [Windows Server 2025 update notes](https://support.microsoft.com/en-us/servicing/os/windows-server/2026/07/july-14-2026-kb5099536-os-build-26100-33158) document the feature. Your private CA can continue issuing conventional RSA or ECDSA certificates while you pilot this key-exchange protection.
 
 One terminology correction up front: people often call these “hybrid ciphersuites.” In TLS 1.3, the hybrid option is a **supported group** (the key-establishment method), not a cipher suite. The cipher suite still chooses how the established traffic keys protect application data.
 
@@ -24,10 +24,10 @@ One terminology correction up front: people often call these “hybrid ciphersui
 
 TLS does two different jobs:
 
-1. **Key establishment** lets the client and server agree on shared secrets. Hybrid key exchange combines a classical algorithm with a post-quantum one, such as X25519 with ML-KEM-768.
+1. **Key establishment** lets the client and server agree on shared secrets. Hybrid key exchange combines a classical algorithm with a post-quantum one, such as X25519 with [ML-KEM-768 (NIST FIPS 203)](https://csrc.nist.gov/pubs/fips/203/final).
 2. **Authentication** lets each side validate the other side's identity, commonly by checking a certificate and its signature chain.
 
-The hybrid ML-KEM groups address the first job. They reduce the “harvest now, decrypt later” risk for captured TLS traffic: a future attacker would need to defeat both the classical and post-quantum parts of the negotiated key exchange. The certificate is still important, but changing its issuer or signature algorithm does not enable hybrid key exchange.
+The [hybrid ML-KEM groups](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389) address the first job. They reduce the “harvest now, decrypt later” risk for captured TLS traffic: a future attacker would need to defeat both the classical and post-quantum parts of the negotiated key exchange. The certificate is still important, but changing its issuer or signature algorithm does not enable hybrid key exchange.
 
 In TLS 1.3, the cipher suite might remain `TLS_AES_128_GCM_SHA256` or `TLS_AES_256_GCM_SHA384`, while the negotiated group is `X25519MLKEM768`. Those are separate handshake choices. Microsoft explicitly distinguishes groups from cipher suites in its [Windows TLS and PQC FAQ](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389).
 
@@ -52,15 +52,15 @@ Keep the two workstreams visible in your plan:
 | Hybrid TLS key exchange | TLS protocol and supported-group configuration on clients and TLS endpoints | Can both peers negotiate TLS 1.3 using an approved hybrid group? |
 | PQ certificate signatures | CA algorithms, templates, issued certificates, trust chains, and relying-party validation | Can every relevant client, service, appliance, and trust path validate the new certificate/signature format? |
 
-Microsoft's [AD CS PQC overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/post-quantum-cryptography-overview) describes the difference between pure and composite post-quantum certificates and lists the current AD CS algorithm support. It lists ML-DSA digital signatures as available, while ML-KEM and composite certificate support are planned phases. That is a different status from Schannel's hybrid TLS key exchange.
+Microsoft's [AD CS PQC overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/post-quantum-cryptography-overview) describes the difference between pure and composite post-quantum certificates and lists the current AD CS algorithm support. As that overview notes, ML-DSA digital signatures are available, while ML-KEM and composite certificate support are planned phases. That is a different status from Schannel's hybrid TLS key exchange.
 
 ### Does the AD CS PKI itself have to move to Server 2025?
 
-**For hybrid ML-KEM TLS key exchange: no.** The requirement is on the Schannel TLS endpoint and its peer. A Windows Server 2025 web server can negotiate a hybrid group while presenting an ordinary RSA- or ECDSA-based certificate from an existing private CA. You don't need to upgrade the CA just to turn on that key-exchange feature.
+**For hybrid ML-KEM TLS key exchange: no.** The requirement is on the Schannel TLS endpoint and its peer, not the CA. A Windows Server 2025 web server can negotiate a hybrid group while presenting an ordinary RSA- or ECDSA-based certificate from an existing private CA; Microsoft's [supported-groups guidance](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later) describes that Schannel capability separately from certificate issuance. You don't need to upgrade the CA just to turn on that key-exchange feature.
 
-**For AD CS to issue ML-DSA-signed PQ certificates: yes, under Microsoft's current implementation, the CA servers in that new hierarchy need Windows Server 2025 with the May 2026 security update, KB5087539, or later.** This is not an in-place conversion of an existing CA: Microsoft says ML-DSA CAs must be newly installed. Its guidance is to build a parallel hierarchy, pilot it, and migrate workloads deliberately. For a certificate chain to have ML-DSA signatures end to end, the root and every issuing CA in that chain must also sign with ML-DSA; upgrading only the leaf-issuing CA does not make the chain fully post-quantum.
+**For AD CS to issue ML-DSA-signed PQ certificates: yes, under Microsoft's current implementation, the CA servers in that new hierarchy need Windows Server 2025 with the May 2026 security update, KB5087539, or later, as specified in the [AD CS ML-DSA platform requirements](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview#platform-requirements).** This is not an in-place conversion of an existing CA: [Microsoft says ML-DSA CAs must be newly installed](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview). Its [CA configuration guide](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certification-authority) directs administrators to set up a new ML-DSA root and subordinate CA; use a parallel hierarchy to pilot it and migrate workloads deliberately. For a certificate chain to have ML-DSA signatures end to end, [Microsoft requires ML-DSA across the entire chain](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview#ca-hierarchy): the root and every issuing CA in that chain must also sign with ML-DSA. Upgrading only the leaf-issuing CA does not make the chain fully post-quantum.
 
-And installing Server 2025 does **not** make every certificate a PQ certificate. You must configure and publish an ML-DSA-capable template, use a CNG Key Storage Provider, set the template for signature-only use, and enroll only where the server and its relying clients can handle the certificate. ML-DSA is for signatures; it does not do key exchange or encryption. Existing templates can continue to issue conventional certificates, and those conventional certificates can still be used with hybrid TLS key exchange.
+And installing Server 2025 does **not** make every certificate a PQ certificate. You must configure and publish an ML-DSA-capable template, use a CNG Key Storage Provider, set the template for signature-only use, and enroll only where the server and its relying clients can handle the certificate. Microsoft's [ML-DSA template requirements](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certificate-templates) call out the CNG provider, signature-only purpose, and compatible EKU/Key Usage settings. ML-DSA is for signatures; it does not do key exchange or encryption. Existing templates can continue to issue conventional certificates, and those conventional certificates can still be used with hybrid TLS key exchange.
 
 See Microsoft's [ML-DSA support overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview) and [new CA hierarchy setup guide](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certification-authority) for the version floor, full-chain requirement, and no-in-place-migration limitation.
 
@@ -68,26 +68,26 @@ See Microsoft's [ML-DSA support overview](https://learn.microsoft.com/en-us/wind
 
 For the **native Windows Schannel implementation on a Windows Server TLS endpoint**, use this checklist. Windows Server 2025 is required for this Windows Server implementation; installing a CA role on an older server does not add the Schannel groups.
 
-1. **Run Windows Server 2025.** Windows Server 2022 supports TLS 1.3, but Microsoft's Windows Server PQC update is for Windows Server 2025.
+1. **Run Windows Server 2025.** Microsoft's [Schannel protocol support table](https://learn.microsoft.com/en-us/windows/win32/secauthn/protocols-in-tls-ssl--schannel-ssp-) shows TLS 1.3 support on Windows Server 2025; the [Windows Server hybrid-PQC feature update](https://support.microsoft.com/en-us/servicing/os/windows-server/2026/07/july-14-2026-kb5099536-os-build-26100-33158) is for that operating system.
 2. **Install the July 14, 2026 update, KB5099536, or a later cumulative update.** Microsoft lists that update as adding hybrid PQC key exchange in TLS 1.3 for Windows Server 2025. The later [October 13, 2026 update, KB5126646](https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5126646-windows-server-2025-security-update), also documents ML-KEM post-quantum key exchange support in TLS 1.3. In production, deploy the current approved cumulative update rather than freezing on an old feature-enabling patch.
-3. **Use TLS 1.3 on both sides.** Windows Server 2025 supports TLS 1.3 as a Schannel client and server, but confirm that policy or application-specific settings have not disabled it. TLS 1.0, 1.1, and 1.2 do not negotiate these post-quantum groups.
-4. **Enable a supported hybrid group.** They are not enabled by default. Choose a group that matches your interoperability and cryptographic policy.
-5. **Make sure the peer supports and offers the same group.** If the peers don't agree on a hybrid group, a connection can still succeed using another mutually supported TLS 1.3 group. A successful handshake is not proof of hybrid protection. For Windows 11 24H2 and 25H2 clients, Microsoft's FAQ lists KB5089573 or later; other clients need a vendor build that supports the same TLS 1.3 group.
+3. **Use TLS 1.3 on both sides.** Microsoft's [Schannel protocol table](https://learn.microsoft.com/en-us/windows/win32/secauthn/protocols-in-tls-ssl--schannel-ssp-) lists TLS 1.3 for Windows Server 2025. Confirm that policy or application-specific settings have not disabled it. As Microsoft's [PQC FAQ explains](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389), TLS 1.0, 1.1, and 1.2 do not negotiate these post-quantum groups.
+4. **Enable a supported hybrid group.** Microsoft's [supported-groups documentation](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later) says the new groups are supported but not enabled by default. Choose a group that matches your interoperability and cryptographic policy.
+5. **Make sure the peer supports and offers the same group.** If the peers don't agree on a hybrid group, a connection can still succeed using another mutually supported TLS 1.3 group. A successful handshake is not proof of hybrid protection. For Windows 11 24H2 and 25H2 clients, Microsoft's FAQ lists [KB5089573 or later](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/05/may-26-2026-kb5089573-os-builds-26200-8524-and-26100-8524-preview); other clients need a vendor build that supports the same TLS 1.3 group.
 6. **Test the real termination point.** Include IIS/Schannel servers, reverse proxies, load balancers, API gateways, and appliances. A front-end proxy that terminates TLS is the endpoint to configure; changing a backend Windows server won't change that front-end handshake.
 
 The three hybrid groups Microsoft documents are:
 
 | Windows supported-group name | Combination | Practical note |
 |---|---|---|
-| `X25519_MLKEM768` | X25519 + ML-KEM-768 | A common interoperability starting point for general web workloads. |
-| `SecP256r1_MLKEM768` | P-256 + ML-KEM-768 | A NIST-curve option; confirm that your policy and peers support it. |
-| `SecP384r1_MLKEM1024` | P-384 + ML-KEM-1024 | A higher-strength option; select it only where your required profile and ecosystem call for it. |
+| [`X25519_MLKEM768`](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later) | X25519 + ML-KEM-768 | A common interoperability starting point for general web workloads. |
+| [`SecP256r1_MLKEM768`](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later) | P-256 + ML-KEM-768 | A NIST-curve option; confirm that your policy and peers support it. |
+| [`SecP384r1_MLKEM1024`](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later) | P-384 + ML-KEM-1024 | A higher-strength option; select it only where your required profile and ecosystem call for it. |
 
 Don't treat a group name by itself as a compliance attestation. Validate the applicable profile, cryptographic module requirements, client support, and peer interoperability with your security and compliance teams.
 
 ### Enable one group with PowerShell
 
-For a lab or a server managed locally, Microsoft documents this elevated PowerShell command:
+For a lab or a server managed locally, Microsoft's [PQC FAQ documents](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389) this elevated PowerShell command:
 
 ```powershell
 Enable-TlsEccCurve -Name "X25519_MLKEM768" -Position 0
@@ -101,7 +101,7 @@ Enable-TlsEccCurve -Name "SecP256r1_MLKEM768" -Position 0
 Enable-TlsEccCurve -Name "SecP384r1_MLKEM1024" -Position 0
 ```
 
-For centrally managed servers, configure **Computer Configuration → Administrative Templates → Network → SSL Configuration Settings → ECC Curve Order** and include the enabled groups in the priority order you intend to deploy. Group Policy overrides the local TLS cmdlet setting. Pick one source of configuration rather than setting a local order that domain policy later replaces. Microsoft's guidance says the new group priority order takes effect after a reboot; include that in your change plan. Follow Microsoft's [TLS supported-groups guidance](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later) and [Windows Server TLS management documentation](https://learn.microsoft.com/en-us/windows-server/security/tls/manage-tls) for current behavior and policy instructions.
+For centrally managed servers, configure **Computer Configuration → Administrative Templates → Network → SSL Configuration Settings → ECC Curve Order** and include the enabled groups in the priority order you intend to deploy. Microsoft's [supported-groups guidance](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later#enabling-supported-groups) says Group Policy overrides the local TLS cmdlet setting and that the new group priority order takes effect after a reboot. Pick one source of configuration rather than setting a local order that domain policy later replaces; include that reboot in your change plan. The [Windows Server TLS management documentation](https://learn.microsoft.com/en-us/windows-server/security/tls/manage-tls#manage-tls-ecc-order) covers the related policy configuration.
 
 ### Verify the handshake, not just the setting
 
@@ -117,9 +117,9 @@ For a successful hybrid test, confirm that the result reports TLS 1.3 **and** a 
 
 ## Intune Cloud PKI can reduce client-certificate work—not replace backend TLS PKI
 
-Microsoft Cloud PKI for Intune is useful when the problem is issuing, renewing, and revoking certificates for **Intune-enrolled devices**. It supports device certificate scenarios such as Wi-Fi, VPN, and other client-authentication uses, and can replace on-premises CA, NDES, and certificate-connector components for supported enrollment patterns. With its bring-your-own-CA option, an issuing CA can chain to an existing private root.
+Microsoft [Cloud PKI for Intune](https://learn.microsoft.com/en-us/intune/cloud-pki/) is useful when the problem is issuing, renewing, and revoking certificates for **Intune-enrolled devices**. Microsoft documents supported platforms and SCEP profile requirements in its [Cloud PKI prerequisites](https://learn.microsoft.com/en-us/intune/cloud-pki/#prerequisites). It supports device certificate scenarios such as Wi-Fi and VPN, and can replace on-premises CA, NDES, and certificate-connector components for supported enrollment patterns, as explained in its [Cloud PKI architecture](https://learn.microsoft.com/en-us/intune/cloud-pki/#architecture). With its [bring-your-own-CA option](https://learn.microsoft.com/en-us/intune/cloud-pki/#overview-of-features), an issuing CA can chain to an existing private root.
 
-That can meaningfully reduce dependence on a private PKI for managed-device client certificates. It is not a general-purpose replacement for every internal CA workload:
+That can meaningfully reduce dependence on a private PKI for managed-device client certificates. Microsoft's [Cloud PKI fundamentals](https://learn.microsoft.com/en-us/intune/cloud-pki/fundamentals) explicitly distinguish the device client-authentication certificate Cloud PKI can issue from the TLS/SSL server certificate still issued by the relying party's private CA. It is not a general-purpose replacement for every internal CA workload:
 
 - It doesn't automatically replace certificates presented by backend web servers, APIs, service meshes, databases, or load balancers for **server-authenticated infrastructure TLS**.
 - It doesn't remove the need to operate trust distribution, revocation, and certificate lifecycle for services and devices outside its supported Intune-enrolled SCEP model.
