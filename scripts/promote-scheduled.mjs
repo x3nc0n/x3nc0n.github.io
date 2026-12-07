@@ -50,6 +50,14 @@ if (!refreshToken && !staticToken) {
   process.exit(0);
 }
 
+function hourInNewYork() {
+  return Number(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    hour: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date()));
+}
+
 // ---------------------------------------------------------------------------
 // Minimal YAML front-matter parser
 // Handles scalar strings (quoted or unquoted) and space-separated lists.
@@ -125,7 +133,7 @@ function todayInNewYork() {
 // Determine whether a post is due for promotion based on its front-matter.
 //   - linkedin_promote_date present: due if date portion <= today (America/New_York)
 //   - linkedin_promote: true, no date: always due when this script runs
-//     (the cron limits runs to Tue/Wed/Thu 8–11 AM ET, so this is intentional)
+//     (scheduled runs are limited to Tue/Wed/Thu at or after 09:00 ET)
 // ---------------------------------------------------------------------------
 function isDue(fm, today) {
   if (fm.linkedin_promote_date) {
@@ -318,6 +326,11 @@ async function main() {
   if (DRY_RUN) console.log('🏁 DRY RUN — no API calls will be made, ledger will not be updated');
   console.log(`Ledger: ${ledgerPath} (${promotedSlugs.size} already promoted)`);
   console.log('');
+
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && hourInNewYork() < 9) {
+    console.log('⏳ Skipping scheduled promotion before 09:00 America/New_York.');
+    return;
+  }
 
   // Scan _posts/
   let filenames;

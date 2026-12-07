@@ -37,7 +37,7 @@ The post's total cost line = **source-repo build cost (from that repo's COST.md)
 | Review / editorial + security redaction passes   | ~5 runs         | ~$2.30 |
 | Automation build (LinkedIn on-push + scheduled, incl. one retry) | ~3 runs | ~$3 |
 | Site maintenance (Google verification file)      | 1 session       | ~$0.10 |
-| **Estimated campaign total to date**             |                 | **~$20.10** |
+| **Estimated campaign total to date**             |                 | **~$21.10** |
 
 _Updated each session as the campaign progresses._
 
@@ -57,3 +57,4 @@ _Updated each session as the campaign progresses._
 | 2026-06-29 | Series setup, research (14 briefs), posts 1–6, LinkedIn automation, cost tooling | ~$19 |
 | 2026-08-08 | Restaurant IR post: evidence review, drafting, security redaction | ~$1 |
 | 2026-12-06 | Google site verification file and configuration review (estimate, not billing) | ~$0.10 |
+| 2026-12-07 | Post-quantum private-PKI readiness research and post production | ~$1.00 |

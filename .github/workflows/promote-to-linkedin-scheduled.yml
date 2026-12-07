@@ -10,10 +10,10 @@
 name: Promote to LinkedIn (Scheduled)
 
 on:
-  # Run hourly across the US peak window: 12:00–15:00 UTC = 8–11 AM ET, Tue–Thu.
-  # This aligns with the research-backed best window for a US professional audience.
+  # 13:00–14:00 UTC covers 8–10 AM ET across DST; the script skips before 9 AM ET.
+  # This makes the first eligible scheduled run 9 AM ET year-round, Tue–Thu.
   schedule:
-    - cron: '0 12-15 * * 2-4'
+    - cron: '0 13-14 * * 2-4'
 
   # Allow a manual trigger for testing; dry_run defaults to false.
   workflow_dispatch:
