@@ -54,6 +54,16 @@ Keep the two workstreams visible in your plan:
 
 Microsoft's [AD CS PQC overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/post-quantum-cryptography-overview) describes the difference between pure and composite post-quantum certificates and lists the current AD CS algorithm support. It lists ML-DSA digital signatures as available, while ML-KEM and composite certificate support are planned phases. That is a different status from Schannel's hybrid TLS key exchange.
 
+### Does the AD CS PKI itself have to move to Server 2025?
+
+**For hybrid ML-KEM TLS key exchange: no.** The requirement is on the Schannel TLS endpoint and its peer. A Windows Server 2025 web server can negotiate a hybrid group while presenting an ordinary RSA- or ECDSA-based certificate from an existing private CA. You don't need to upgrade the CA just to turn on that key-exchange feature.
+
+**For AD CS to issue ML-DSA-signed PQ certificates: yes, under Microsoft's current implementation, the CA servers in that new hierarchy need Windows Server 2025 with the May 2026 security update, KB5087539, or later.** This is not an in-place conversion of an existing CA: Microsoft says ML-DSA CAs must be newly installed. Its guidance is to build a parallel hierarchy, pilot it, and migrate workloads deliberately. For a certificate chain to have ML-DSA signatures end to end, the root and every issuing CA in that chain must also sign with ML-DSA; upgrading only the leaf-issuing CA does not make the chain fully post-quantum.
+
+And installing Server 2025 does **not** make every certificate a PQ certificate. You must configure and publish an ML-DSA-capable template, use a CNG Key Storage Provider, set the template for signature-only use, and enroll only where the server and its relying clients can handle the certificate. ML-DSA is for signatures; it does not do key exchange or encryption. Existing templates can continue to issue conventional certificates, and those conventional certificates can still be used with hybrid TLS key exchange.
+
+See Microsoft's [ML-DSA support overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview) and [new CA hierarchy setup guide](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certification-authority) for the version floor, full-chain requirement, and no-in-place-migration limitation.
+
 ## Windows Server 2025: exact prerequisites for Schannel hybrid key exchange
 
 For the **native Windows Schannel implementation on a Windows Server TLS endpoint**, use this checklist. Windows Server 2025 is required for this Windows Server implementation; installing a CA role on an older server does not add the Schannel groups.
@@ -160,6 +170,8 @@ Microsoft Cloud PKI can take work out of the **Intune-managed client-certificate
 - [Microsoft: July 14, 2026—KB5099536 for Windows Server 2025](https://support.microsoft.com/en-us/servicing/os/windows-server/2026/07/july-14-2026-kb5099536-os-build-26100-33158)
 - [Microsoft: October 13, 2026—KB5126646 for Windows Server 2025](https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5126646-windows-server-2025-security-update)
 - [Microsoft: Post-Quantum Cryptography in AD CS overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/post-quantum-cryptography-overview)
+- [Microsoft: ML-DSA support in AD CS](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview)
+- [Microsoft: Configure an AD CS CA hierarchy for ML-DSA](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certification-authority)
 - [Microsoft: Configure certificate templates for ML-DSA in Windows Server](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certificate-templates)
 - [Microsoft: Microsoft Cloud PKI for Intune](https://learn.microsoft.com/en-us/intune/cloud-pki/)
 - [NIST: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://csrc.nist.gov/pubs/fips/203/final)
