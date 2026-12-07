@@ -37,7 +37,9 @@ The post's total cost line = **source-repo build cost (from that repo's COST.md)
 | Review / editorial + security redaction passes   | ~5 runs         | ~$2.30 |
 | Automation build (LinkedIn on-push + scheduled, incl. one retry) | ~3 runs | ~$3 |
 | Site maintenance (Google verification file)      | 1 session       | ~$0.10 |
-| **Estimated campaign total to date**             |                 | **~$21.10** |
+| Post-quantum private-PKI article (research, writing, review) | 1 post | ~$1.00 |
+| Linux PQC timeline follow-up (research/editorial addendum) | 1 session | ~$0.30 |
+| **Estimated campaign total to date**             |                 | **~$21.40** |
 
 _Updated each session as the campaign progresses._
 
@@ -58,3 +60,4 @@ _Updated each session as the campaign progresses._
 | 2026-08-08 | Restaurant IR post: evidence review, drafting, security redaction | ~$1 |
 | 2026-12-06 | Google site verification file and configuration review (estimate, not billing) | ~$0.10 |
 | 2026-12-07 | Post-quantum private-PKI readiness research and post production | ~$1.00 |
+| 2026-12-07 | Linux PQC timeline research and article addendum | ~$0.30 |
