@@ -207,7 +207,9 @@ async function main() {
   const description = fm.description || '';
   const categories = fm.categories || '';
   const url = derivePostUrl(POST_FILE, siteUrl);
-  const commentary = buildCommentary(title, description, url, categories);
+  const commentary = fm.linkedin_blurb
+    ? `${fm.linkedin_blurb}\n\n\uD83D\uDD17 ${url}`
+    : buildCommentary(title, description, url, categories);
 
   if (DRY_RUN) {
     console.log('=== DRY RUN — no API calls will be made ===');

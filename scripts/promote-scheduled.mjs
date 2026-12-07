@@ -29,6 +29,7 @@
 import { readFileSync, readdirSync, appendFileSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDue } from './promotion-schedule.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..');
@@ -127,21 +128,6 @@ function todayInNewYork() {
     month: '2-digit',
     day: '2-digit',
   }).format(new Date());
-}
-
-// ---------------------------------------------------------------------------
-// Determine whether a post is due for promotion based on its front-matter.
-//   - linkedin_promote_date present: due if date portion <= today (America/New_York)
-//   - linkedin_promote: true, no date: always due when this script runs
-//     (scheduled runs are limited to Tue/Wed/Thu at or after 09:00 ET)
-// ---------------------------------------------------------------------------
-function isDue(fm, today) {
-  if (fm.linkedin_promote_date) {
-    // Accept both YYYY-MM-DD and YYYY-MM-DDTHH:MM:SS±HH:MM; compare date part only
-    const datePart = fm.linkedin_promote_date.slice(0, 10);
-    return datePart <= today;
-  }
-  return fm.linkedin_promote === 'true';
 }
 
 // ---------------------------------------------------------------------------
@@ -365,7 +351,7 @@ async function main() {
       continue;
     }
 
-    if (!isDue(fm, today)) {
+    if (!isDue(fm, today, { scheduled: process.env.GITHUB_EVENT_NAME === 'schedule' })) {
       const scheduled = fm.linkedin_promote_date?.slice(0, 10) ?? 'no date set';
       console.log(`⏳ SKIP (not yet due): ${slug}  [scheduled: ${scheduled}]`);
       continue;

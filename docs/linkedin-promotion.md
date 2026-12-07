@@ -39,7 +39,7 @@ linkedin_blurb: "Custom text here." # optional — overrides the auto-generated 
 
 ### How the cron and ledger give exactly-once posting
 
-1. The cron fires at **13:00 and 14:00 UTC on Tue/Wed/Thu**. Because those UTC hours map to different local times across daylight saving changes, scheduled runs before **09:00 America/New_York** are skipped; the first eligible run is 9 AM ET year-round.
+1. The cron fires at **13:00 and 14:00 UTC on Monday–Thursday**. Because those UTC hours map to different local times across daylight saving changes, scheduled runs before **09:00 America/New_York** are skipped; the first eligible run is 9 AM ET year-round. Monday runs select only posts explicitly dated for that Monday; overdue and undated posts remain in the Tuesday–Thursday queue. If a Monday post is not yet live, the next eligible run retries it on Tuesday.
 2. Each eligible run scans `_posts/` and compares `linkedin_promote_date` against today in `America/New_York`.
 3. Before posting, the script checks `_data/linkedin_promoted.yml` (the ledger). Any slug already in the ledger is skipped.
 4. After a successful LinkedIn post, the script appends `{slug, post_url, promoted_at, linkedin_post_id}` to the ledger and the workflow commits + pushes just that file with a `[skip ci]` message.
