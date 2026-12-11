@@ -49,6 +49,8 @@ linkedin_blurb: "Custom text here." # optional — overrides the auto-generated 
 
 Go to **Actions → Promote to LinkedIn (Scheduled) → Run workflow** and set **Dry run** to `true`. The script will parse all posts, print exactly what would be posted to LinkedIn (including the full commentary), and exit without making any API calls or writing the ledger. Use this to verify blurb, URL, and hashtag output before a scheduled date arrives.
 
+To select specific posts for a manual run, provide their comma-separated filename slugs (without dates or `.md`) in **slugs**. A blank selection includes every due post. The usual opt-in, due-date, ledger, and live-page checks still apply.
+
 ### One-time secret setup
 
 Same secrets as the on-push workflow — see [Step 3 — Set repository secrets](#step-3--set-repository-secrets) below. No additional secrets are required. The scheduled workflow is a safe no-op until the secrets are configured.

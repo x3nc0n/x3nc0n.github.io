@@ -29,7 +29,7 @@
 import { readFileSync, readdirSync, appendFileSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isDue } from './promotion-schedule.mjs';
+import { isDue, parseSlugFilter } from './promotion-schedule.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..');
@@ -307,6 +307,7 @@ async function main() {
 
   const today = todayInNewYork();
   const promotedSlugs = readPromotedSlugs(ledgerPath);
+  const requestedSlugs = parseSlugFilter(process.env.PROMOTION_SLUGS);
 
   console.log(`Scheduled promotion run — today (America/New_York): ${today}`);
   if (DRY_RUN) console.log('🏁 DRY RUN — no API calls will be made, ledger will not be updated');
@@ -327,6 +328,12 @@ async function main() {
     process.exit(1);
   }
 
+  if (requestedSlugs) {
+    const availableSlugs = new Set(filenames.map(deriveSlug));
+    const unknownSlugs = [...requestedSlugs].filter(slug => !availableSlugs.has(slug));
+    if (unknownSlugs.length) throw new Error(`Unknown promotion slugs: ${unknownSlugs.join(', ')}`);
+  }
+
   // Select posts that are opted-in and due
   const dueItems = [];
   for (const filename of filenames) {
@@ -344,6 +351,7 @@ async function main() {
     if (!fm.linkedin_promote || fm.linkedin_promote === 'false') continue;
 
     const slug = deriveSlug(filename);
+    if (requestedSlugs && !requestedSlugs.has(slug)) continue;
 
     // Skip if already promoted (exactly-once guarantee)
     if (promotedSlugs.has(slug)) {

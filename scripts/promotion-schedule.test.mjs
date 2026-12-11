@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { isDue } from './promotion-schedule.mjs';
+import { isDue, parseSlugFilter } from './promotion-schedule.mjs';
 
 test('Monday scheduled runs select only posts explicitly dated for that Monday', () => {
   const monday = '2026-12-14';
@@ -22,4 +22,11 @@ test('Tuesday scheduled runs preserve the due and undated queue', () => {
 test('manual runs preserve existing behavior even on Monday', () => {
   assert.equal(isDue({ linkedin_promote: 'true', linkedin_promote_date: '2026-12-07' }, '2026-12-14'), true);
   assert.equal(isDue({ linkedin_promote: 'true' }, '2026-12-14'), true);
+});
+
+test('manual slug filter selects only the requested post slugs', () => {
+  assert.equal(parseSlugFilter(''), null);
+  assert.deepEqual([...parseSlugFilter('first-post, second-post')], ['first-post', 'second-post']);
+  assert.throws(() => parseSlugFilter('first-post,'), /comma-separated/);
+  assert.throws(() => parseSlugFilter('../first-post'), /comma-separated/);
 });
