@@ -43,47 +43,42 @@ estimate; it has not been retrospectively verified against usage records.
 | Post-quantum private-PKI article (research, writing, review) | 1 post | ~$1.00 |
 | Linux PQC timeline follow-up (research/editorial addendum) | 1 session | ~$0.30 |
 | Post-quantum certificate approaches article (research, writing, review) | 1 post | ~$1.00 |
-| Perception two-part case study (recorded Copilot usage snapshot below) | 2 posts; 122 model calls | ~$4.04 |
-| **Historical estimates + recorded usage value** |                 | **~$26.44** |
+| Perception two-part case study (recorded Copilot usage snapshot below) | 2 posts; 130 model calls | ~$4.39 |
+| **Historical estimates + recorded usage value** |                 | **~$26.79** |
 
 _Updated each session as the campaign progresses._
 
 ## Perception two-article usage snapshot
 
-**Cutoff: December 10, 2026, 20:55:44 CST (December 11, 02:55:44 UTC).**
-The local session accounting stream records **122 GPT-6.1 Sol calls** across the
-coordinator and six agent contexts: **404.10677 AI credits**, or **$4.0410677**
+**Cutoff: December 11, 2026, 07:51:08 CST (13:51:08 UTC).**
+The local session accounting stream records **130 model calls** across the
+coordinator and six agent contexts: **439.032223 AI credits**, or **$4.39032223**
 at GitHub's published conversion. This includes recorded research, writing,
 review, revisions, coordination, and verification through the cutoff.
-Subsequent finalization is not included.
+Subsequent finalization and publication are not included.
 
 The initial accounting snapshot was cross-checked against the local usage
 database. The final snapshot uses the same event stream, deduplicated by event ID
 and source-session/sequence pair. Embedded agent records are included once;
 cumulative checkpoints are excluded.
 
-| Priced token category | Recorded tokens | Copilot USD / million tokens | Usage value |
-|----------------------|----------------:|-----------------------------:|------------:|
-| Ordinary input | 2,021 | $2.00 | $0.0040420 |
-| Cache read | 13,652,707 | $0.10 | $1.3652707 |
-| Cache write | 714,526 | $2.50 | $1.7863150 |
-| Output | 88,544 | $10.00 | $0.8854400 |
-| **Total** | | | **$4.0410677** |
+| Recorded model | Calls | AI credits | Usage value |
+|----------------|------:|-----------:|------------:|
+| GPT-6.1 Sol | 128 | 422.415630 | $4.22415630 |
+| GPT-6.1 Terra | 2 | 16.616593 | $0.16616593 |
+| **Total** | **130** | **439.032223** | **$4.39032223** |
 
-Total input is **14,369,254 tokens**, already including both cache categories;
-do not add them again. Prices are GitHub's
-[GPT-6.1 Sol default-context Copilot rates](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing),
-not vendor-direct API estimates. The token calculation reconciles with the
-recorded credit total.
+These are recorded Copilot credits, valued at GitHub's published rate; they
+are not estimates based on vendor-direct API prices.
 
-An equal allocation is **$2.02053385 per article**, approximately **$2.02**.
+An equal allocation is **$2.195161115 per article**, approximately **$2.20**.
 It is a shared-session allocation, not separately metered article work.
 Actual paid charges depend on
 [included credits and applicable billing adjustments](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing);
 no invoice or account allowance was inspected.
 
 This **replaces the former $2.00 placeholder**: the preserved $22.40 historical
-estimate plus $4.0410677 usage value gives approximately **$26.44**.
+estimate plus $4.39032223 usage value gives approximately **$26.79**.
 Source-repository build costs and Perception execution charges are separate.
 
 ## Estimated hosting / runtime cost
@@ -105,4 +100,4 @@ Source-repository build costs and Perception execution charges are separate.
 | 2026-12-07 | Post-quantum private-PKI readiness research and post production | ~$1.00 |
 | 2026-12-07 | Linux PQC timeline research and article addendum | ~$0.30 |
 | 2026-12-07 | Post-quantum certificate approaches research and post production | ~$1.00 |
-| 2026-12-10 | Perception two-part case study: 404.10677 recorded Copilot AI credits through 20:55:44 CST; shared production and revisions, not invoice or Perception charges | ~$4.04 |
+| 2026-12-10–11 | Perception two-part case study: 439.032223 recorded Copilot AI credits through December 11, 07:51:08 CST; shared production and revisions, not invoice or Perception charges | ~$4.39 |

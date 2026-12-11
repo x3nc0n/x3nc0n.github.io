@@ -7,7 +7,7 @@ permalink: /2026/12/10/perception-three-runs-better-security-questions.html
 categories: security Microsoft Azure threat-intelligence
 linkedin_promote: true
 linkedin_promote_date: 2026-12-15
-linkedin_blurb: "I ran Microsoft Perception's Protect against a threat workflow three times across five Azure subscriptions. It identified an added candidate, investigated plausible alternatives, and produced increasingly specific patch and network checks. Part 1 explains the value for security leaders; Part 2 covers the technical evidence."
+linkedin_blurb: "I ran Microsoft Perception's Protect against a threat workflow three times across five Azure subscriptions. It identified an added candidate, investigated plausible alternatives, and produced increasingly specific patch and network checks."
 ---
 
 I wanted to see how Microsoft Perception would turn a new threat into practical decisions across my enterprise-style Azure landing zone and workloads.
@@ -16,15 +16,15 @@ Across three **Protect against a threat** runs, it connected threat intelligence
 
 The useful result was a connected investigation: which workloads matched the threat, which alternatives could be excluded, and what the patch and network owners should verify next.
 
-This is the leadership view. [Part 2 explains the technical findings and includes a reusable review template]({% post_url 2026-12-10-perception-threat-evidence-practitioner-playbook %}).
+For a deeper technical review, see [the companion article]({% post_url 2026-12-10-perception-threat-evidence-practitioner-playbook %}).
 
 ## What changed across the runs
 
-The selected threat was **CVE-2026-142748**, a .NET Framework remote-code-execution vulnerability rated **Critical, CVSS 3.1 9.8** in [Microsoft's CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-142748). The supplied intelligence described an ASP.NET runtime-compilation issue, giving reconnaissance a specific application profile to investigate.
+The selected threat was **CVE-2026-142748**, a .NET Framework remote-code-execution vulnerability rated **Critical, CVSS 3.1 9.8** in [Microsoft's CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-142748). The threat intelligence report described an ASP.NET runtime-compilation issue, giving reconnaissance a specific application profile to investigate.
 
 | | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
-| My setup | Baseline; no deliberately vulnerable added lab | Intentionally vulnerable VM behind WAF; built-in protection active per my recollection | Same VM; relevant built-in and added custom rule disabled; direct endpoint/MDE access enabled |
+| My setup | Baseline; no deliberately vulnerable added lab | Intentionally vulnerable virtual machine (VM) behind a web application firewall (WAF); built-in protection active per my recollection | Same VM; relevant built-in and added custom rule disabled; direct Microsoft Defender for Endpoint (MDE) access enabled |
 | Public/public-fronted candidates matching the reconnaissance scope | 0 | 1 | 1 |
 | Separate Windows hosts with CVE associations | 2 | 2 | 2 |
 | End-to-end analysis time | About 37 minutes | About 41 minutes | About 44 minutes |
@@ -75,10 +75,4 @@ My conclusion: Perception successfully connected a broad threat question to an i
 
 ## AI cost
 
-**Recorded Copilot usage for both articles: 404.11 AI credits, approximately $4.04**, across 122 GPT-6.1 Sol calls through December 10, 20:55 CST. That includes research, drafting, review, and revisions. An equal allocation is **about $2.02 per article**, not separately metered work. This is usage value, not an invoice charge; included credits may cover it. [Accounting and pricing]({{ '/COST.md' | relative_url }}).
-
-**Source-build context:** ten priced historical AI-session rows in the [DeepSeismic infrastructure COST.md](https://github.com/Spava-Corp/deepseismic2-infra/blob/a3d9ec6d8f94add9fe40bfcd165383eb5b2d5636/COST.md#L9-L20) total **$19.50**, validated against their line items. This is a documented subset for one demo repository, not the full estate, lab, or Perception cost. Complete estate-build and Perception-run costs are unavailable; the historical subtotal is not added to blog production.
-
-## Sources and evidence notes
-
-Public vendor links appear beside the supported claims. Demo evidence comes from fifteen author-provided exports, five per run: `threat_intelligence_report` (mechanism), `reconnaissance_report` (scope, candidates, exclusions, ingress, patch metadata), `prioritization_response` (CVE associations, permissions, rankings), `detection_report` (proposals), and `summary` (executive synthesis). Execution times were checked against the matching Perception session histories. Run 2 filenames use `(1)`; Run 3 uses `(2)`. Raw exports and identifying infrastructure details are not reproduced.
+**Copilot usage for both articles: 439.03 AI credits, approximately $4.39**, through December 11, 07:51 CST. Research, drafting, review, and revisions share one session, so an equal allocation is **about $2.20 per article**, not a separately measured cost. This is usage value, not necessarily an invoice charge; the snapshot covers work before publication. [Accounting and pricing](https://github.com/x3nc0n/x3nc0n.github.io/blob/main/COST.md).

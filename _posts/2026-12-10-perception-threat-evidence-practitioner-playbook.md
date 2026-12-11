@@ -7,18 +7,20 @@ permalink: /2026/12/10/perception-threat-evidence-practitioner-playbook.html
 categories: security Microsoft Azure detection-engineering
 linkedin_promote: true
 linkedin_promote_date: 2026-12-17
-linkedin_blurb: "The technical companion to my three-run Microsoft Perception case study: how the reports identified an added candidate, separated Framework from Core, traced ingress, and surfaced a relevant missing update. Includes the detection changes and a compact review template."
+linkedin_blurb: "Three Microsoft Perception runs: how the reports identified an added candidate, separated Framework from Core, traced ingress, and surfaced a relevant missing update. Includes the detection changes and a compact review template."
 ---
 
-The most useful technical result from my three Microsoft Perception runs was the progression from workload discovery to specific verification tasks.
+I ran Microsoft Perception's **Protect against a threat** playbook three times against my enterprise-style Azure landing zone and workloads. The most useful technical result was the progression from workload discovery to specific verification tasks.
 
-Across **five accessible Azure subscriptions**, **Protect against a threat** combined intelligence, reconnaissance, prioritized posture actions, detection proposals, and executive summaries. [Part 1 covers the leadership view]({% post_url 2026-12-10-perception-three-runs-better-security-questions %}); here I focus on what practitioners can use.
+Across **five accessible Azure subscriptions**, the playbook combined intelligence, reconnaissance, prioritized posture actions, detection proposals, and executive summaries. I selected **CVE-2026-142748**, a critical .NET Framework remote-code-execution vulnerability affecting ASP.NET runtime compilation.
+
+A [companion article]({% post_url 2026-12-10-perception-three-runs-better-security-questions %}) focuses on the leadership decisions.
 
 ## The comparison
 
 | | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
-| My setup | Baseline; no deliberately vulnerable added lab | Added vulnerable VM; built-in WAF protection active per my recollection | Same VM; relevant built-in and added custom rule off; direct endpoint/MDE access enabled |
+| My setup | Baseline; no deliberately vulnerable added lab | Added vulnerable virtual machine (VM) behind a web application firewall (WAF); built-in protection active per my recollection | Same VM; relevant built-in and added custom rule off; direct Microsoft Defender for Endpoint (MDE) access enabled |
 | Scoped public/public-fronted candidates | 0 | 1 | 1 |
 | Separate CVE-linked Windows hosts | 2 | 2 | 2 |
 | Detection proposals | 0 | 2 | 1 |
@@ -100,18 +102,4 @@ Each workflow completed in approximately 37–44 minutes, combining the four spe
 
 ## AI cost
 
-**Recorded Copilot usage for both articles: 404.11 AI credits, approximately $4.04**, across 122 GPT-6.1 Sol calls through December 10, 20:55 CST. That includes research, drafting, review, and revisions. An equal allocation is **about $2.02 per article**, not separately metered work. This is usage value, not an invoice charge; included credits may cover it. [Accounting and pricing]({{ '/COST.md' | relative_url }}).
-
-**Source-build context:** the [DeepSeismic infrastructure COST.md](https://github.com/Spava-Corp/deepseismic2-infra/blob/a3d9ec6d8f94add9fe40bfcd165383eb5b2d5636/COST.md#L9-L20) has ten priced historical AI-session rows: **$0.40 + $0.60 + $1.50 + $6.00 + $3.00 + $2.00 + $1.50 + $2.00 + $1.00 + $1.50 = $19.50**. Later unpriced entries make this a documented subset, not the complete estate, lab, or Perception cost. Complete estate-build and Perception-run costs are unavailable; this historical amount is not added to blog production.
-
-## Sources and evidence notes
-
-Public vendor links accompany the supported claims. Timing comes from the matching Perception session histories. Supplied exports use base report names for Run 1, `(1)` for Run 2, and `(2)` for Run 3:
-
-- `threat_intelligence_report`: mechanism and update/restart guidance.
-- `reconnaissance_report`: scope, candidate/exclusion findings, gateway configuration, extension presence, and Run 3 patch assessment.
-- `prioritization_response`: persistent CVE associations, effective ingress, signature controls, vault authorization, rankings, and applicability scope.
-- `detection_report`: proposal readiness, deferred initial access, query identity/exclusions, and grounding checks.
-- `summary`: executive synthesis.
-
-Raw exports, internal links, and identifying infrastructure details are not reproduced.
+**Copilot usage for both articles: 439.03 AI credits, approximately $4.39**, through December 11, 07:51 CST. Research, drafting, review, and revisions share one session, so an equal allocation is **about $2.20 per article**, not a separately measured cost. This is usage value, not necessarily an invoice charge; the snapshot covers work before publication. [Accounting and pricing](https://github.com/x3nc0n/x3nc0n.github.io/blob/main/COST.md).
