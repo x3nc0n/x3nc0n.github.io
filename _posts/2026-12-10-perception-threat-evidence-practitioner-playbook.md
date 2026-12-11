@@ -30,7 +30,7 @@ I checked each matching Perception session's start time and original all-special
 
 ## Finding the relevant workload
 
-[Microsoft's CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-142748) identifies **CVE-2026-142748** as a Critical .NET Framework remote-code-execution vulnerability. The supplied intelligence describes request-path handling during ASP.NET runtime page compilation.
+[Microsoft's security advisory](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748) identifies **CVE-2026-142748** as a Critical .NET Framework remote-code-execution vulnerability. Perception's threat intelligence report describes request-path handling during ASP.NET runtime page compilation.
 
 Reconnaissance applied that profile across different workload types. It excluded Linux game, runner, function, and syslog roles. The game server's internet exposure remained a separate valid concern; it simply was not an application match for this threat.
 

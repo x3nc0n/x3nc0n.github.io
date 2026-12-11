@@ -20,7 +20,7 @@ For a deeper technical review, see [the companion article]({% post_url 2026-12-1
 
 ## What changed across the runs
 
-The selected threat was **CVE-2026-142748**, a .NET Framework remote-code-execution vulnerability rated **Critical, CVSS 3.1 9.8** in [Microsoft's CNA record](https://cveawg.mitre.org/api/cve/CVE-2026-142748). The threat intelligence report described an ASP.NET runtime-compilation issue, giving reconnaissance a specific application profile to investigate.
+The selected threat was [**CVE-2026-142748**](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748), a .NET Framework remote-code-execution vulnerability rated **Critical, CVSS 3.1 9.8**. The threat intelligence report described an ASP.NET runtime-compilation issue, giving reconnaissance a specific application profile to investigate.
 
 | | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
