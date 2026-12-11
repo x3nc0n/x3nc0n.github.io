@@ -22,6 +22,9 @@ Across **five accessible Azure subscriptions**, **Protect against a threat** com
 | Scoped public/public-fronted candidates | 0 | 1 | 1 |
 | Separate CVE-linked Windows hosts | 2 | 2 | 2 |
 | Detection proposals | 0 | 2 | 1 |
+| End-to-end analysis time | About 37 minutes | About 41 minutes | About 44 minutes |
+
+I checked each matching Perception session's start time and original all-specialists completion recap. Recap times have minute-level precision; later follow-up questions are excluded. These are elapsed workflow times, not the short response-level "Done in" badges.
 
 ## Finding the relevant workload
 
@@ -93,17 +96,17 @@ Owner, next evidence, completion criterion:
 
 My planned fourth run follows Azure Update Manager patching, potentially initiated through Perception if available and authorized, with both WAF controls enabled again. I will compare patch activation, effective routing, endpoint health, and report consistency.
 
-Together, these outputs show the potential for rapid, coordinated investigation across specialist tasks. The practical contribution was increasingly specific evidence and actions, supported by both an executive summary and detailed technical reports.
+Each workflow completed in approximately 37–44 minutes, combining the four specialist tasks and consolidated reporting. The practical contribution was increasingly specific evidence and actions across five accessible subscriptions, supported by both an executive summary and detailed technical reports.
 
 ## AI cost
 
-**Blog production estimate: $1.00**—research **$0.40**, writing **$0.30**, review **$0.30**, under this blog's [flat model]({{ '/COST.md' | relative_url }}).
+**Recorded Copilot usage for both articles: 404.11 AI credits, approximately $4.04**, across 122 GPT-6.1 Sol calls through December 10, 20:55 CST. That includes research, drafting, review, and revisions. An equal allocation is **about $2.02 per article**, not separately metered work. This is usage value, not an invoice charge; included credits may cover it. [Accounting and pricing]({{ '/COST.md' | relative_url }}).
 
 **Source-build context:** the [DeepSeismic infrastructure COST.md](https://github.com/Spava-Corp/deepseismic2-infra/blob/a3d9ec6d8f94add9fe40bfcd165383eb5b2d5636/COST.md#L9-L20) has ten priced historical AI-session rows: **$0.40 + $0.60 + $1.50 + $6.00 + $3.00 + $2.00 + $1.50 + $2.00 + $1.00 + $1.50 = $19.50**. Later unpriced entries make this a documented subset, not the complete estate, lab, or Perception cost. Complete estate-build and Perception-run costs are unavailable; this historical amount is not added to blog production.
 
 ## Sources and evidence notes
 
-Public vendor links accompany the supported claims. Supplied exports use base report names for Run 1, `(1)` for Run 2, and `(2)` for Run 3:
+Public vendor links accompany the supported claims. Timing comes from the matching Perception session histories. Supplied exports use base report names for Run 1, `(1)` for Run 2, and `(2)` for Run 3:
 
 - `threat_intelligence_report`: mechanism and update/restart guidance.
 - `reconnaissance_report`: scope, candidate/exclusion findings, gateway configuration, extension presence, and Run 3 patch assessment.

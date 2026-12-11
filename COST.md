@@ -7,26 +7,29 @@ in each repo's own `COST.md` and cited per-post; this file covers blog productio
 > Cost accounting here is deliberately **flat**: source-repo build cost (cited per post) +
 > blog production cost (research / writing / review). No meta-costs, no recursion.
 
-## Assumptions
+## Accounting method
 
-- Model: **Claude Sonnet 4.6** for research, writing, and review agents.
-- Indicative pricing used for estimates: **~$3 / M input tokens, ~$15 / M output tokens**.
-- Figures are **estimates** derived from agent run scope (context read + output produced),
-  not exact billing. Treat as order-of-magnitude.
+Use recorded GitHub Copilot usage where available, including research, drafting,
+review, revisions, and coordination. Deduplicate model-call accounting records;
+do not add embedded agent usage or cumulative checkpoints a second time.
+Report the snapshot cutoff and replace an earlier session subtotal when refreshing it.
 
-## Per-post blog production (flat model)
+Value recorded AI credits using [GitHub's Copilot pricing](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing):
+**1 AI credit = $0.01 USD**. This is consumption value, not necessarily an invoice
+charge: included credits, the user's plan, and billing adjustments affect paid spend.
+Do not substitute vendor-direct API prices for Copilot billing.
 
-Each post carries a small cost section built from these line items:
+Both Perception articles share one production session. Any per-article allocation
+is a split of that session's measured usage, not independently metered work.
+Keep source-repository build costs separate rather than charging them again.
 
-| Item                         | Est. cost / post |
-|------------------------------|------------------|
-| Research (per-post share)    | ~$0.40           |
-| Writing (one drafting pass)  | ~$0.30           |
-| Review / edit (one pass)     | ~$0.30           |
-| **Blog production subtotal** | **~$1.00**       |
+## Historical estimates
 
-The post's total cost line = **source-repo build cost (from that repo's COST.md)** +
-**~$1.00 blog production**.
+Earlier entries used scope-based estimates, including a **$1.00 per-post allowance**
+($0.40 research, $0.30 writing, $0.30 review). Some assumed Claude Sonnet 4.6 pricing
+of approximately $3/million input and $15/million output tokens. These were not
+measured Copilot charges. The **$22.40 pre-Perception subtotal** remains a historical
+estimate; it has not been retrospectively verified against usage records.
 
 ## Campaign cumulative (AI-Accelerated DevSecOps series)
 
@@ -40,10 +43,48 @@ The post's total cost line = **source-repo build cost (from that repo's COST.md)
 | Post-quantum private-PKI article (research, writing, review) | 1 post | ~$1.00 |
 | Linux PQC timeline follow-up (research/editorial addendum) | 1 session | ~$0.30 |
 | Post-quantum certificate approaches article (research, writing, review) | 1 post | ~$1.00 |
-| Perception two-part case study (research, writing, review; flat estimate) | 2 posts | ~$2.00 |
-| **Estimated campaign total to date**             |                 | **~$24.40** |
+| Perception two-part case study (recorded Copilot usage snapshot below) | 2 posts; 122 model calls | ~$4.04 |
+| **Historical estimates + recorded usage value** |                 | **~$26.44** |
 
 _Updated each session as the campaign progresses._
+
+## Perception two-article usage snapshot
+
+**Cutoff: December 10, 2026, 20:55:44 CST (December 11, 02:55:44 UTC).**
+The local session accounting stream records **122 GPT-6.1 Sol calls** across the
+coordinator and six agent contexts: **404.10677 AI credits**, or **$4.0410677**
+at GitHub's published conversion. This includes recorded research, writing,
+review, revisions, coordination, and verification through the cutoff.
+Subsequent finalization is not included.
+
+The initial accounting snapshot was cross-checked against the local usage
+database. The final snapshot uses the same event stream, deduplicated by event ID
+and source-session/sequence pair. Embedded agent records are included once;
+cumulative checkpoints are excluded.
+
+| Priced token category | Recorded tokens | Copilot USD / million tokens | Usage value |
+|----------------------|----------------:|-----------------------------:|------------:|
+| Ordinary input | 2,021 | $2.00 | $0.0040420 |
+| Cache read | 13,652,707 | $0.10 | $1.3652707 |
+| Cache write | 714,526 | $2.50 | $1.7863150 |
+| Output | 88,544 | $10.00 | $0.8854400 |
+| **Total** | | | **$4.0410677** |
+
+Total input is **14,369,254 tokens**, already including both cache categories;
+do not add them again. Prices are GitHub's
+[GPT-6.1 Sol default-context Copilot rates](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing),
+not vendor-direct API estimates. The token calculation reconciles with the
+recorded credit total.
+
+An equal allocation is **$2.02053385 per article**, approximately **$2.02**.
+It is a shared-session allocation, not separately metered article work.
+Actual paid charges depend on
+[included credits and applicable billing adjustments](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing);
+no invoice or account allowance was inspected.
+
+This **replaces the former $2.00 placeholder**: the preserved $22.40 historical
+estimate plus $4.0410677 usage value gives approximately **$26.44**.
+Source-repository build costs and Perception execution charges are separate.
 
 ## Estimated hosting / runtime cost
 
@@ -64,4 +105,4 @@ _Updated each session as the campaign progresses._
 | 2026-12-07 | Post-quantum private-PKI readiness research and post production | ~$1.00 |
 | 2026-12-07 | Linux PQC timeline research and article addendum | ~$0.30 |
 | 2026-12-07 | Post-quantum certificate approaches research and post production | ~$1.00 |
-| 2026-12-10 | Perception two-part case study: research, drafting, review allowance (flat estimate, not billing or Perception usage) | ~$2.00 |
+| 2026-12-10 | Perception two-part case study: 404.10677 recorded Copilot AI credits through 20:55:44 CST; shared production and revisions, not invoice or Perception charges | ~$4.04 |

@@ -27,6 +27,9 @@ The selected threat was **CVE-2026-142748**, a .NET Framework remote-code-execut
 | My setup | Baseline; no deliberately vulnerable added lab | Intentionally vulnerable VM behind WAF; built-in protection active per my recollection | Same VM; relevant built-in and added custom rule disabled; direct endpoint/MDE access enabled |
 | Public/public-fronted candidates matching the reconnaissance scope | 0 | 1 | 1 |
 | Separate Windows hosts with CVE associations | 2 | 2 | 2 |
+| End-to-end analysis time | About 37 minutes | About 41 minutes | About 44 minutes |
+
+I verified the times in Perception's session histories, from session start to the original all-specialists completion recap. Durations are approximate because recap timestamps display only minutes; later follow-up questions are excluded.
 
 ## It found the added candidate and investigated alternatives
 
@@ -54,7 +57,7 @@ The reports themselves are technical. Runtime inventory, ingress configuration, 
 
 The executive summary brings those findings together for decisions about priority, ownership, and next steps. The detailed reports provide the supporting evidence for implementation. I found that combination particularly useful: a brief leadership discussion could lead directly to a specific technical task.
 
-This also shows the potential for rapid, coordinated analysis. Intelligence, reconnaissance, prioritization, detection engineering, and reporting were available together rather than as separate investigations. I did not measure execution time; the demonstrated benefit was the breadth and coherence of the output.
+Each run completed that coordinated analysis in roughly 40 minutes across five accessible subscriptions. That included intelligence, reconnaissance, prioritization, detection engineering, and reporting—not just a summary of the threat article.
 
 For the next review, I would use this short brief in a document or ticket:
 
@@ -72,10 +75,10 @@ My conclusion: Perception successfully connected a broad threat question to an i
 
 ## AI cost
 
-**Blog production estimate: $1.00**—research **$0.40**, writing **$0.30**, review **$0.30**, using this blog's [flat model]({{ '/COST.md' | relative_url }}).
+**Recorded Copilot usage for both articles: 404.11 AI credits, approximately $4.04**, across 122 GPT-6.1 Sol calls through December 10, 20:55 CST. That includes research, drafting, review, and revisions. An equal allocation is **about $2.02 per article**, not separately metered work. This is usage value, not an invoice charge; included credits may cover it. [Accounting and pricing]({{ '/COST.md' | relative_url }}).
 
 **Source-build context:** ten priced historical AI-session rows in the [DeepSeismic infrastructure COST.md](https://github.com/Spava-Corp/deepseismic2-infra/blob/a3d9ec6d8f94add9fe40bfcd165383eb5b2d5636/COST.md#L9-L20) total **$19.50**, validated against their line items. This is a documented subset for one demo repository, not the full estate, lab, or Perception cost. Complete estate-build and Perception-run costs are unavailable; the historical subtotal is not added to blog production.
 
 ## Sources and evidence notes
 
-Public vendor links appear beside the supported claims. Demo evidence comes from fifteen author-provided exports, five per run: `threat_intelligence_report` (mechanism), `reconnaissance_report` (scope, candidates, exclusions, ingress, patch metadata), `prioritization_response` (CVE associations, permissions, rankings), `detection_report` (proposals), and `summary` (executive synthesis). Run 2 filenames use `(1)`; Run 3 uses `(2)`. Raw exports and identifying infrastructure details are not reproduced.
+Public vendor links appear beside the supported claims. Demo evidence comes from fifteen author-provided exports, five per run: `threat_intelligence_report` (mechanism), `reconnaissance_report` (scope, candidates, exclusions, ingress, patch metadata), `prioritization_response` (CVE associations, permissions, rankings), `detection_report` (proposals), and `summary` (executive synthesis). Execution times were checked against the matching Perception session histories. Run 2 filenames use `(1)`; Run 3 uses `(2)`. Raw exports and identifying infrastructure details are not reproduced.
