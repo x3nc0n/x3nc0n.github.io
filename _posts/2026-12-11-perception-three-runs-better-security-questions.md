@@ -1,0 +1,47 @@
+---
+layout: post
+title: "How Perception turned an urgent advisory into a handoff I could use"
+date: 2026-12-11 00:00:00 -0600
+permalink: /2026/12/11/perception-three-runs-better-security-questions.html
+categories: security Microsoft Azure threat-intelligence
+description: "Across five Azure subscriptions, Microsoft Perception Protect found the NemesIIS lab VM once it was introduced, separated it from plausible distractions, and connected a specific update and network evidence in one handoff."
+linkedin_promote: true
+linkedin_promote_date: 2026-12-11
+linkedin_blurb: "I introduced a NemesIIS lab VM into an Azure environment spanning five subscriptions. Microsoft Perception Protect found it and gave me more than a name: a specific update to verify, a public route to check, and a clear distinction between that VM and the other leads. Here’s what made the handoff useful."
+---
+
+December patch week brought a cluster of IIS and ASP.NET advisories that sounded alike but called for different checks. The question I’d want answered as a leader wasn’t just “Is there a patch?” It was “Which of our applications might actually be affected, can requests from the internet reach them, and who needs to verify what today?”
+
+Three advisories arrived in three days that could all show up in an inbox under “IIS.” On December 8, Microsoft released fixes for [NemesIIS (CVE-2026-142748)](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748), a critical remote-code-execution flaw in classic ASP.NET on .NET Framework, and IIS2Bleed (CVE-2026-145705), a memory disclosure flaw in Windows HTTP.sys. On December 9, [CISA added NemesIIS to its Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog). On December 10, Microsoft issued an emergency, out-of-band IIS update for CVE-2026-105519, an access-control flaw whose impact depends on application configuration. [CERT-EU’s advisory](https://cert.europa.eu/publications/security-advisories/2026-024/) puts all three on one timeline. It doesn’t make them one patch decision.
+
+By December 11, the [Cyber Security Agency of Singapore](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-180/) had reported active exploitation of NemesIIS and the emergency IIS flaw, not all three. [WithSecure](https://www.withsecure.com/en/resources-hub/w-labs/nemesiis/) identified more than 1,000 organizations affected by NemesIIS within its own visibility, not a worldwide total. It also observed theft of credentials and configuration data, and attackers establishing ways to retain access. Installing an update doesn’t undo any of that. It’s why I’d keep patch verification and compromise review separate.
+
+I think back to [CAIDA’s measurement of more than 359,000 Code Red infections in less than 14 hours](https://www.caida.org/archive/code-red/coderedv2_analysis/) in July 2001. Different bug, self-spreading worm; I’m not drawing a parallel about how NemesIIS spreads. The lesson that holds up is that a fix being available and a fix protecting your systems are two different events.
+
+## What I wanted Perception to do
+
+Microsoft Perception’s **Protect against a threat** workflow starts with a specific threat advisory. What made it worth trying was the possibility of connecting that advisory to our inventory and the paths that expose applications, then turning the evidence into checks I could assign. An application owner could confirm the runtime, networking could verify the public route and controls, the patch owner could check update status, and incident response could decide what evidence needed a closer look. I wanted a handoff those owners could verify, not another list of machines with IIS on them.
+
+## What Perception checked across three runs
+
+I tested **NemesIIS only**, across the five Azure subscriptions I could access. I ran Perception once before adding anything so I’d have a baseline for what it could see in that scope. Then I deliberately added a known Windows Server 2022 lab VM running IIS and classic ASP.NET on .NET Framework. Its network interface had no public IP address, but it was a backend behind a public Azure Application Gateway. That gave me a known case to check: would the workflow connect the right application stack to an indirect route from the internet, rather than rely on whether the VM itself had a public address?
+
+**Run one — about 37 minutes: separate the leads.** Before I introduced the lab VM, Perception returned zero matching candidates behind public frontends in the scope it could see. That wasn’t an enterprise-wide all-clear. It kept two separate Windows hosts associated with the CVE in view across all three runs; their application owners still needed to verify the runtime. IIS hosts the site, classic ASP.NET on .NET Framework can run the application, and HTTP.sys handles web traffic underneath it. Seeing IIS or an ASP.NET Core inventory entry isn’t enough to establish that classic ASP.NET is in use. The internet-facing Linux game server was a real exposure concern, but not a NemesIIS match; I kept it on a separate track and left the Linux runners and functions out of this review. The first run also flagged permission to read vault secrets on a separately linked host. Permission isn’t evidence of a read, and I’d check the underlying report before treating a quieter recap as evidence the permission was gone.
+
+**Run two — about 41 minutes: follow the public route.** After I added the lab VM behind Azure Application Gateway and a web application firewall (WAF), Perception returned one matching candidate. The private backend mattered because the gateway could accept requests from the internet and pass them to the VM. That gave networking a specific path to verify: which public listener routed to the VM, which WAF policy applied, and whether any route bypassed the gateway. I remember the built-in protection being active in this run, but I didn’t confirm it. The presence of a WAF isn’t proof that the relevant rules are in effect.
+
+**Run three — about 44 minutes: tie the route to a patch decision.** Perception returned the same VM as its one matching candidate. This time the relevant WAF rules were off, and I’d enabled direct access to Microsoft Defender for Endpoint (MDE), which provides host security telemetry. The report identified [KB5139776](https://support.microsoft.com/help/5139776) as missing on the Windows Server 2022 VM. The networking owner had a route and policy to check; the patch owner had a named update to check for applicability and then verify was installed and active. Neither finding, on its own, established whether the VM had been compromised.
+
+Those are elapsed times from the start of each session to its consolidated recap, excluding follow-up questions. I didn’t measure how long the same work would have taken manually, and I changed more than one condition, so I can’t assign a particular result to the WAF change or the added Defender access. I plan to patch through Azure Update Manager, restore the WAF controls, and run it again. That fourth run hasn’t happened yet.
+
+## What I could hand to the owners
+
+As a leader, I’d otherwise need to assemble the same picture from several places: inventory across subscriptions, confirmation of the application runtime, the gateway-to-backend route and WAF policy, the host’s update status, and whatever telemetry incident response could review. Then I’d need to reconcile those answers. Are we all talking about the same VM? Is the public route still in effect? Are the two tagged hosts affected, or do they only look plausible in inventory? An advisory and a list of assets wouldn’t settle any of that.
+
+Perception gave me a coherent starting point for four different checks. **Application owners** could verify the runtime on the two tagged Windows hosts. **Networking** could confirm the path to the lab VM and the controls in effect. **The patch owner** could verify the applicable update. **Incident response** could review the available evidence where warranted and document its own disposition, rather than inherit a “closed” status from patching. I’d use the recap to make those assignments and the underlying reports and owners’ checks to verify the answers. The [companion practitioner playbook]({{ '/2026/12/11/perception-threat-evidence-practitioner-playbook.html' | relative_url }}) goes into that technical work.
+
+In a live incident I’d track when each action gets a named owner, when that owner supplies evidence, and when the required work is actually closed. I didn’t measure those intervals in the lab. If the update is verified but the compromise review is still open, I’d report both. A gap in visibility should stay visible too, with an owner and a review date.
+
+That’s where Perception proved effective in this exercise. It found the VM once it was there, kept the other plausible leads from disappearing, and tied the network evidence and patch finding together without calling the investigation done. I came away with one handoff I could use to answer the question I’d expect from leadership: **What did we find, who checks it next, and what evidence will let us close it?**
+
+*AI cost: Drafting and revisions for both posts used [529.07 Copilot credits combined](https://github.com/x3nc0n/x3nc0n.github.io/blob/main/COST.md) (about $5.29 in usage value) through December 11 at 12:36 CST. Later publication work isn’t included.*

@@ -23,6 +23,10 @@ on:
         description: 'Dry run — parse and select due posts, print intended actions, make zero API calls, do not update ledger'
         type: boolean
         default: false
+      slugs:
+        description: 'Optional comma-separated post slugs to promote (blank selects all due posts)'
+        type: string
+        required: false
 
 # Write permission is required to commit the dedup ledger after posting.
 permissions:
@@ -89,6 +93,7 @@ jobs:
           LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
           LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
           SITE_URL: "https://www.spaid.dev"
+          PROMOTION_SLUGS: ${{ inputs.slugs }}
         run: |
           DRY_RUN_FLAG=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
