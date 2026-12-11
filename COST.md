@@ -40,7 +40,8 @@ The post's total cost line = **source-repo build cost (from that repo's COST.md)
 | Post-quantum private-PKI article (research, writing, review) | 1 post | ~$1.00 |
 | Linux PQC timeline follow-up (research/editorial addendum) | 1 session | ~$0.30 |
 | Post-quantum certificate approaches article (research, writing, review) | 1 post | ~$1.00 |
-| **Estimated campaign total to date**             |                 | **~$22.40** |
+| Perception two-part case study (research, writing, review; flat estimate) | 2 posts | ~$2.00 |
+| **Estimated campaign total to date**             |                 | **~$24.40** |
 
 _Updated each session as the campaign progresses._
 
@@ -63,3 +64,4 @@ _Updated each session as the campaign progresses._
 | 2026-12-07 | Post-quantum private-PKI readiness research and post production | ~$1.00 |
 | 2026-12-07 | Linux PQC timeline research and article addendum | ~$0.30 |
 | 2026-12-07 | Post-quantum certificate approaches research and post production | ~$1.00 |
+| 2026-12-10 | Perception two-part case study: research, drafting, review allowance (flat estimate, not billing or Perception usage) | ~$2.00 |
