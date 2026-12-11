@@ -43,16 +43,16 @@ estimate; it has not been retrospectively verified against usage records.
 | Post-quantum private-PKI article (research, writing, review) | 1 post | ~$1.00 |
 | Linux PQC timeline follow-up (research/editorial addendum) | 1 session | ~$0.30 |
 | Post-quantum certificate approaches article (research, writing, review) | 1 post | ~$1.00 |
-| Perception two-part case study (recorded Copilot usage snapshot below) | 2 posts; 130 model calls | ~$4.39 |
-| **Historical estimates + recorded usage value** |                 | **~$26.79** |
+| Perception two-part case study (recorded Copilot usage snapshot below) | 2 posts; 172 model calls | ~$5.09 |
+| **Historical estimates + recorded usage value** |                 | **~$27.49** |
 
 _Updated each session as the campaign progresses._
 
 ## Perception two-article usage snapshot
 
-**Cutoff: December 11, 2026, 07:51:08 CST (13:51:08 UTC).**
-The local session accounting stream records **130 model calls** across the
-coordinator and six agent contexts: **439.032223 AI credits**, or **$4.39032223**
+**Cutoff: December 11, 2026, 12:11:38 CST (18:11:38 UTC).**
+The local session accounting stream records **172 model calls** across the
+coordinator and six agent contexts: **509.3585525 AI credits**, or **$5.093585525**
 at GitHub's published conversion. This includes recorded research, writing,
 review, revisions, coordination, and verification through the cutoff.
 Subsequent finalization and publication are not included.
@@ -65,20 +65,20 @@ cumulative checkpoints are excluded.
 | Recorded model | Calls | AI credits | Usage value |
 |----------------|------:|-----------:|------------:|
 | GPT-6.1 Sol | 128 | 422.415630 | $4.22415630 |
-| GPT-6.1 Terra | 2 | 16.616593 | $0.16616593 |
-| **Total** | **130** | **439.032223** | **$4.39032223** |
+| GPT-6.1 Terra | 44 | 86.9429225 | $0.869429225 |
+| **Total** | **172** | **509.3585525** | **$5.093585525** |
 
 These are recorded Copilot credits, valued at GitHub's published rate; they
 are not estimates based on vendor-direct API prices.
 
-An equal allocation is **$2.195161115 per article**, approximately **$2.20**.
+An equal allocation is **$2.5467927625 per article**, approximately **$2.55**.
 It is a shared-session allocation, not separately metered article work.
 Actual paid charges depend on
 [included credits and applicable billing adjustments](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing);
 no invoice or account allowance was inspected.
 
 This **replaces the former $2.00 placeholder**: the preserved $22.40 historical
-estimate plus $4.39032223 usage value gives approximately **$26.79**.
+estimate plus $5.093585525 usage value gives approximately **$27.49**.
 Source-repository build costs and Perception execution charges are separate.
 
 ## Estimated hosting / runtime cost
@@ -100,4 +100,4 @@ Source-repository build costs and Perception execution charges are separate.
 | 2026-12-07 | Post-quantum private-PKI readiness research and post production | ~$1.00 |
 | 2026-12-07 | Linux PQC timeline research and article addendum | ~$0.30 |
 | 2026-12-07 | Post-quantum certificate approaches research and post production | ~$1.00 |
-| 2026-12-10–11 | Perception two-part case study: 439.032223 recorded Copilot AI credits through December 11, 07:51:08 CST; shared production and revisions, not invoice or Perception charges | ~$4.39 |
+| 2026-12-10–11 | Perception two-part case study: 509.3585525 recorded Copilot AI credits through December 11, 12:11:38 CST; shared production and revisions, not invoice or Perception charges | ~$5.09 |
